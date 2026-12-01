@@ -1,0 +1,6 @@
+dependencies:
+- name: single-container
+  repository: oci://ghcr.io/vaughnw128/charts
+  version: 1.0.2
+digest: sha256:d527cdf490d2dbc5d4638bb6cf58c68a6c6250c72bf168a55ba0058d5ac9a218
+generated: "2026-11-30T21:20:46.352857699-05:00"

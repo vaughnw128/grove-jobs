@@ -1,0 +1,50 @@
+single-container:
+  name: "grove-jobs"
+  image: "ghcr.io/vaughnw128/grove-jobs"
+  imageTag: "0.1.0"
+  containerPort: 9000
+  securityContext:
+    runAsUser: 568
+    runAsGroup: 568
+    fsGroup: 568
+  envVars:
+    GROVE_TEMPORAL_ADDRESS: "temporal-frontend.applications.svc.cluster.local:7233"
+    GROVE_TEMPORAL_NAMESPACE: "default"
+    GROVE_TASK_QUEUE: "grove-jobs"
+    GROVE_DRY_RUN: "true"
+    GROVE_QUI_URL: "http://qui"
+    GROVE_DOWNLOADS_ROOT: "/media/downloads/qbittorrent"
+    GROVE_REMOTE_DOWNLOADS_ROOT: "/home35/wauhn/downloads"
+  secretVars:
+    RADARR_API_KEY: "radarr-api-key/api-key"
+    RADARR_4K_API_KEY: "radarr-4k-api-key/api-key"
+    SONARR_API_KEY: "sonarr-api-key/api-key"
+    SONARR_4K_API_KEY: "sonarr-4k-api-key/api-key"
+    GROVE_QUI_PROXY_KEY: "grove-jobs-qui-proxy/credential"
+  volumeMounts:
+    - name: media
+      mountPath: /media
+      readOnly: false
+      source:
+        nfs:
+          server: 10.0.0.3
+          path: /mnt/pool/media
+  livenessProbe:
+    httpGet:
+      path: /metrics
+      port: 9000
+    initialDelaySeconds: 15
+    periodSeconds: 30
+  readinessProbe:
+    httpGet:
+      path: /metrics
+      port: 9000
+    initialDelaySeconds: 5
+    periodSeconds: 15
+  resources:
+    requests:
+      memory: 128Mi
+      cpu: 50m
+    limits:
+      memory: 512Mi
+      cpu: 500m
